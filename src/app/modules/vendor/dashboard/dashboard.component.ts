@@ -10,26 +10,32 @@ import { DashboardStats, VendorDetail } from '../../../core/models';
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
-    <div class="min-h-screen bg-[#F2F0EF] pb-16">
+    <div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50/30 pb-16">
       <!-- Header Banner -->
-      <div class="bg-gradient-to-r from-[#404E3B] to-[#7B9699] text-white py-8">
-        <div class="page-container">
-          <div class="flex items-center justify-between flex-wrap gap-4">
-            <div>
-              <h1 class="text-white text-2xl font-bold mb-1">Good morning 👋</h1>
-              <p class="text-[#BAC8B1] text-sm">{{ vendor()?.shopName || 'Your Shop' }}</p>
+      <div class="bg-gradient-to-r from-emerald-600 via-emerald-500 to-cyan-500 text-white py-12 relative overflow-hidden">
+        <!-- Animated background -->
+        <div class="absolute inset-0 opacity-20">
+          <div class="absolute top-0 left-1/4 w-96 h-96 bg-white rounded-full blur-3xl opacity-10 animate-float"></div>
+          <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-white rounded-full blur-3xl opacity-10 animate-float" style="animation-delay: 2s"></div>
+        </div>
+        
+        <div class="page-container relative z-10">
+          <div class="flex items-center justify-between flex-wrap gap-6">
+            <div class="scale-in">
+              <h1 class="text-white text-3xl font-bold mb-2">Good morning 👋</h1>
+              <p class="text-emerald-100 text-base font-medium">{{ vendor()?.shopName || 'Your Shop' }}</p>
             </div>
             <div class="flex items-center gap-3">
               <!-- Live Toggle -->
-              <div class="flex items-center gap-2 bg-white/10 rounded-full px-4 py-2">
-                <div [class]="isOpen() ? 'status-open' : 'status-closed'"></div>
-                <span class="text-sm font-semibold">{{ isOpen() ? 'LIVE' : 'OFFLINE' }}</span>
+              <div class="flex items-center gap-4 bg-white/15 backdrop-blur-lg rounded-full px-6 py-3 border border-white/20 shadow-lg">
+                <div [class]="isOpen() ? 'w-3 h-3 rounded-full bg-emerald-300 shadow-lg shadow-emerald-400 pulse-glow' : 'w-3 h-3 rounded-full bg-slate-300 shadow-lg shadow-slate-400'"></div>
+                <span class="text-sm font-bold tracking-wide">{{ isOpen() ? '🔴 LIVE' : '⚫ OFFLINE' }}</span>
                 <label class="relative inline-flex items-center cursor-pointer ml-2">
                   <input type="checkbox" [checked]="isOpen()" (change)="toggleStatus($event)" class="sr-only peer">
-                  <div class="w-10 h-6 bg-[#7D7D7D] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4CAF50]"></div>
+                  <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-400 shadow-inner"></div>
                 </label>
               </div>
-              <a routerLink="/vendor/add-product" class="bg-white text-[#7B9699] font-semibold rounded-full px-5 py-2 text-sm hover:bg-[#F2F0EF] transition-colors flex items-center gap-1.5">
+              <a routerLink="/vendor/add-product" class="bg-white text-emerald-600 font-semibold rounded-full px-7 py-3 text-sm hover:shadow-xl hover:scale-105 transition-all duration-200 flex items-center gap-2 shadow-md hover:bg-slate-50 font-[Poppins]">
                 ➕ Add Item
               </a>
             </div>
@@ -44,52 +50,72 @@ import { DashboardStats, VendorDetail } from '../../../core/models';
             <div *ngFor="let i of [1,2,3,4]" class="skeleton h-24 rounded-xl"></div>
           </ng-container>
           <ng-container *ngIf="!loading() && stats()">
-            <div class="sm-card p-5">
-              <p class="text-xs text-[#7D7D7D] uppercase tracking-wider mb-1">Today's Views</p>
-              <p class="text-2xl font-bold text-[#252525]">{{ stats()!.totalViews }}</p>
-              <span class="text-xs text-[#7B9699]">👁️ customers viewed</span>
+            <div class="sm-card p-6 fade-in" style="animation-delay: 0.1s">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <p class="text-xs text-slate-500 uppercase tracking-wider font-bold mb-2">Today's Views</p>
+                  <p class="text-3xl font-bold bg-gradient-to-br from-slate-900 to-slate-700 bg-clip-text text-transparent">{{ stats()!.totalViews }}</p>
+                </div>
+                <span class="text-3xl">👁️</span>
+              </div>
+              <span class="text-xs text-slate-600 font-medium">customers viewed</span>
             </div>
-            <div class="sm-card p-5">
-              <p class="text-xs text-[#7D7D7D] uppercase tracking-wider mb-1">Active Items</p>
-              <p class="text-2xl font-bold text-[#252525]">{{ stats()!.activeItems }}</p>
-              <span class="text-xs text-[#7B9699]">✅ in inventory</span>
+            <div class="sm-card p-6 fade-in" style="animation-delay: 0.2s">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <p class="text-xs text-slate-500 uppercase tracking-wider font-bold mb-2">Active Items</p>
+                  <p class="text-3xl font-bold bg-gradient-to-br from-emerald-600 to-emerald-400 bg-clip-text text-transparent">{{ stats()!.activeItems }}</p>
+                </div>
+                <span class="text-3xl">✅</span>
+              </div>
+              <span class="text-xs text-emerald-600 font-medium">in inventory</span>
             </div>
-            <div class="sm-card p-5">
-              <p class="text-xs text-[#7D7D7D] uppercase tracking-wider mb-1">Pending Requests</p>
-              <p class="text-2xl font-bold text-[#997E67]">{{ stats()!.pendingRequests }}</p>
-              <span class="text-xs text-[#997E67]">🔔 customers waiting</span>
+            <div class="sm-card p-6 fade-in" style="animation-delay: 0.3s">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <p class="text-xs text-slate-500 uppercase tracking-wider font-bold mb-2">Pending Requests</p>
+                  <p class="text-3xl font-bold bg-gradient-to-br from-orange-600 to-orange-400 bg-clip-text text-transparent">{{ stats()!.pendingRequests }}</p>
+                </div>
+                <span class="text-3xl">🔔</span>
+              </div>
+              <span class="text-xs text-orange-600 font-medium">customers waiting</span>
             </div>
-            <div class="sm-card p-5">
-              <p class="text-xs text-[#7D7D7D] uppercase tracking-wider mb-1">Weekly Revenue</p>
-              <p class="text-2xl font-bold text-[#404E3B]">₹{{ getTotalRevenue() }}</p>
-              <span class="text-xs text-[#7B9699]">📈 this week</span>
+            <div class="sm-card p-6 fade-in" style="animation-delay: 0.4s">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <p class="text-xs text-slate-500 uppercase tracking-wider font-bold mb-2">Weekly Revenue</p>
+                  <p class="text-3xl font-bold bg-gradient-to-br from-cyan-600 to-blue-400 bg-clip-text text-transparent">₹{{ getTotalRevenue() }}</p>
+                </div>
+                <span class="text-3xl">📈</span>
+              </div>
+              <span class="text-xs text-cyan-600 font-medium">this week</span>
             </div>
           </ng-container>
         </div>
 
         <!-- Quick Actions -->
-        <div class="sm-card p-5 mb-6">
-          <h2 class="text-lg font-bold text-[#252525] mb-4">Quick Actions</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="sm-card p-7 mb-8 slide-up">
+          <h2 class="text-xl font-bold text-slate-900 mb-5 font-[Poppins]">⚡ Quick Actions</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <a routerLink="/vendor/add-product"
-               class="flex flex-col items-center gap-2 p-4 bg-[#F2F0EF] rounded-xl hover:bg-[#BAC8B1]/30 transition-colors cursor-pointer">
-              <span class="text-3xl">📸</span>
-              <span class="text-xs font-semibold text-[#252525] text-center">Add by Photo</span>
+               class="flex flex-col items-center gap-3 p-5 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer border border-blue-100/50 group">
+              <span class="text-4xl group-hover:rotate-12 transition-transform">📸</span>
+              <span class="text-xs font-bold text-slate-700 text-center">Add by Photo</span>
             </a>
             <button (click)="markAllSoldOut()"
-                    class="flex flex-col items-center gap-2 p-4 bg-[#F2F0EF] rounded-xl hover:bg-[#F5E9E7] transition-colors">
-              <span class="text-3xl">🔴</span>
-              <span class="text-xs font-semibold text-[#252525] text-center">Mark All Sold Out</span>
+                    class="flex flex-col items-center gap-3 p-5 bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl hover:shadow-lg hover:scale-105 transition-all duration-300 border border-red-100/50 group">
+              <span class="text-4xl group-hover:animate-bounce">🔴</span>
+              <span class="text-xs font-bold text-slate-700 text-center">Mark Sold Out</span>
             </button>
             <button (click)="duplicateYesterday()" [disabled]="duplicating()"
-                    class="flex flex-col items-center gap-2 p-4 bg-[#F2F0EF] rounded-xl hover:bg-[#BAC8B1]/30 transition-colors disabled:opacity-50">
-              <span class="text-3xl">🔄</span>
-              <span class="text-xs font-semibold text-[#252525] text-center">{{ duplicating() ? 'Copying...' : "Yesterday's Stock" }}</span>
+                    class="flex flex-col items-center gap-3 p-5 bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl hover:shadow-lg hover:scale-105 transition-all duration-300 disabled:opacity-50 border border-purple-100/50 group">
+              <span class="text-4xl group-hover:rotate-180 transition-transform duration-500">🔄</span>
+              <span class="text-xs font-bold text-slate-700 text-center">{{ duplicating() ? 'Copying...' : 'Yesterday Stock' }}</span>
             </button>
             <a routerLink="/vendor/inventory"
-               class="flex flex-col items-center gap-2 p-4 bg-[#F2F0EF] rounded-xl hover:bg-[#BAC8B1]/30 transition-colors">
-              <span class="text-3xl">📦</span>
-              <span class="text-xs font-semibold text-[#252525] text-center">Manage Items</span>
+               class="flex flex-col items-center gap-3 p-5 bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl hover:shadow-lg hover:scale-105 transition-all duration-300 border border-emerald-100/50 group">
+              <span class="text-4xl group-hover:bounce-in">📦</span>
+              <span class="text-xs font-bold text-slate-700 text-center">Manage Items</span>
             </a>
           </div>
         </div>
