@@ -2,8 +2,27 @@ import { Routes } from '@angular/router';
 import { authGuard, vendorGuard, customerGuard, guestGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
-  // Default redirect
-  { path: '', redirectTo: '/customer/map', pathMatch: 'full' },
+  // Landing page for guests
+  {
+    path: 'landing',
+    loadComponent: () => import('./modules/public/landing/landing.component').then(m => m.LandingComponent)
+  },
+
+  // Default redirect - show landing for guests, dashboard for authenticated
+  { 
+    path: '', 
+    canActivate: [guestGuard],
+    redirectTo: '/landing', 
+    pathMatch: 'full' 
+  },
+
+  // Authenticated default
+  {
+    path: 'app',
+    canActivate: [authGuard],
+    redirectTo: '/customer/map',
+    pathMatch: 'full'
+  },
 
   // Auth routes (guests only)
   {

@@ -9,47 +9,47 @@ import { NotificationService } from '../../../core/services/notification.service
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive],
   template: `
-    <header class="header glass sticky top-0 z-[200] border-b border-white/10 shadow-sm">
+    <header class="header glass sticky top-0 z-[200] border-b border-gray-700/50 shadow-lg backdrop-blur-xl">
       <div class="page-container flex items-center justify-between h-16">
 
         <!-- Logo -->
         <a routerLink="/" class="flex items-center gap-3 no-underline group">
-          <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-md group-hover:shadow-lg transition-all duration-300 group-hover:scale-105">
-            <span class="text-white text-lg font-bold font-[Poppins]">🥬</span>
+          <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500 to-yellow-600 flex items-center justify-center shadow-lg group-hover:shadow-2xl transition-all duration-300 group-hover:scale-110">
+            <span class="text-lg font-bold font-[Poppins]">🥬</span>
           </div>
           <div class="flex flex-col">
-            <span class="text-slate-900 font-bold text-lg font-[Poppins] bg-gradient-to-r from-emerald-600 to-emerald-400 bg-clip-text text-transparent">SabziMitra</span>
-            <span class="text-xs text-slate-500 font-medium">Premium Organic</span>
+            <span class="font-black text-lg font-[Poppins] bg-gradient-to-r from-yellow-400 to-cyan-400 bg-clip-text text-transparent">SabziMitra</span>
+            <span class="text-xs text-gray-500 font-semibold">Premium Organic</span>
           </div>
         </a>
 
         <!-- Desktop Nav — signal call with () -->
         <nav class="hidden md:flex items-center gap-8" *ngIf="authService.currentUser()">
           <ng-container *ngIf="authService.currentUser()?.role === 'CUSTOMER'">
-            <a routerLink="/customer/map" routerLinkActive="after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-emerald-500 relative after:content-['']"
-               class="relative text-slate-600 hover:text-emerald-600 transition-colors text-sm font-medium pb-1">
+            <a routerLink="/customer/map" routerLinkActive="after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-yellow-400 relative after:content-['']"
+               class="relative text-gray-400 hover:text-yellow-400 transition-colors text-sm font-semibold pb-1">
               🗺️ Explore
             </a>
-            <a routerLink="/customer/search" routerLinkActive="after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-emerald-500 relative after:content-['']"
-               class="relative text-slate-600 hover:text-emerald-600 transition-colors text-sm font-medium pb-1">
+            <a routerLink="/customer/search" routerLinkActive="after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-yellow-400 relative after:content-['']"
+               class="relative text-gray-400 hover:text-yellow-400 transition-colors text-sm font-semibold pb-1">
               🔍 Search
             </a>
-            <a routerLink="/customer/favorites" routerLinkActive="after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-emerald-500 relative after:content-['']"
-               class="relative text-slate-600 hover:text-emerald-600 transition-colors text-sm font-medium pb-1">
+            <a routerLink="/customer/favorites" routerLinkActive="after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-yellow-400 relative after:content-['']"
+               class="relative text-gray-400 hover:text-yellow-400 transition-colors text-sm font-semibold pb-1">
               ❤️ Saved
             </a>
           </ng-container>
           <ng-container *ngIf="authService.currentUser()?.role === 'VENDOR'">
-            <a routerLink="/vendor/dashboard" routerLinkActive="after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-emerald-500 relative after:content-['']"
-               class="relative text-slate-600 hover:text-emerald-600 transition-colors text-sm font-medium pb-1">
+            <a routerLink="/vendor/dashboard" routerLinkActive="after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-yellow-400 relative after:content-['']"
+               class="relative text-gray-400 hover:text-yellow-400 transition-colors text-sm font-semibold pb-1">
               📊 Dashboard
             </a>
-            <a routerLink="/vendor/inventory" routerLinkActive="after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-emerald-500 relative after:content-['']"
-               class="relative text-slate-600 hover:text-emerald-600 transition-colors text-sm font-medium pb-1">
+            <a routerLink="/vendor/inventory" routerLinkActive="after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-yellow-400 relative after:content-['']"
+               class="relative text-gray-400 hover:text-yellow-400 transition-colors text-sm font-semibold pb-1">
               📦 Inventory
             </a>
-            <a routerLink="/vendor/add-product" routerLinkActive="after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-emerald-500 relative after:content-['']"
-               class="relative text-slate-600 hover:text-emerald-600 transition-colors text-sm font-medium pb-1">
+            <a routerLink="/vendor/add-product" routerLinkActive="after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-yellow-400 relative after:content-['']"
+               class="relative text-gray-400 hover:text-yellow-400 transition-colors text-sm font-semibold pb-1">
               ➕ Add Item
             </a>
           </ng-container>
@@ -105,7 +105,7 @@ import { NotificationService } from '../../../core/services/notification.service
 
           <ng-template #guestActions>
             <a routerLink="/auth/login" class="btn-secondary text-sm py-2.5 px-6">Sign In</a>
-            <a routerLink="/auth/register" class="btn-primary text-sm py-2.5 px-6 font-semibold">Get Started</a>
+            <a routerLink="/auth/register" class="btn-primary text-sm py-2.5 px-6 font-bold">Get Started</a>
           </ng-template>
 
           <!-- Mobile hamburger -->
