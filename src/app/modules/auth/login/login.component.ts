@@ -10,28 +10,34 @@ import { NotificationService } from '../../../core/services/notification.service
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
-    <div class="min-h-screen bg-[#F2F0EF] flex items-center justify-center p-4">
-      <div class="w-full max-w-md">
+    <div class="min-h-screen bg-gradient-to-b from-[#0F1419] via-[#1A1F2E] to-[#0F1419] flex items-center justify-center p-4 relative overflow-hidden">
+      <!-- Background orbs -->
+      <div class="absolute inset-0 pointer-events-none z-0">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-yellow-600/20 to-transparent rounded-full blur-3xl opacity-40"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-cyan-600/10 to-transparent rounded-full blur-3xl opacity-30"></div>
+      </div>
+
+      <div class="w-full max-w-md relative z-10">
         <!-- Logo -->
-        <div class="text-center mb-8 fade-in">
-          <a routerLink="/" class="inline-flex items-center gap-2 mb-6">
-            <div class="w-12 h-12 bg-[#7B9699] rounded-2xl flex items-center justify-center shadow-md">
-              <span class="text-white text-2xl font-bold">S</span>
+        <div class="text-center mb-10 fade-in">
+          <a routerLink="/" class="inline-flex items-center gap-2 mb-8 hover:scale-105 transition-transform">
+            <div class="w-14 h-14 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-2xl flex items-center justify-center shadow-lg">
+              <span class="text-2xl font-bold">🥬</span>
             </div>
           </a>
-          <h1 class="text-[#252525] mb-2">Welcome back</h1>
-          <p class="text-[#7D7D7D]">Sign in to find fresh produce near you</p>
+          <h1 class="text-white text-3xl font-black mb-2 font-[Poppins]">Welcome back</h1>
+          <p class="text-gray-400 text-base">Sign in to discover fresh, organic produce near you</p>
         </div>
 
-        <div class="sm-card p-8 fade-in">
+        <div class="glass border border-gray-700 rounded-3xl p-8 fade-in">
           <!-- Tab Toggle -->
-          <div class="flex bg-[#F2F0EF] rounded-xl p-1 mb-6">
+          <div class="flex gap-2 bg-gray-900/50 rounded-2xl p-1.5 mb-8 border border-gray-700">
             <button (click)="mode.set('phone')"
-                    [class]="mode() === 'phone' ? 'flex-1 py-2.5 rounded-lg text-sm font-semibold bg-white text-[#252525] shadow-sm transition-all' : 'flex-1 py-2.5 rounded-lg text-sm font-medium text-[#7D7D7D] transition-all'">
+                    [class]="mode() === 'phone' ? 'flex-1 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-yellow-500 to-yellow-600 text-black transition-all' : 'flex-1 py-3 rounded-xl text-sm font-medium text-gray-400 transition-all hover:text-white'">
               📱 Phone OTP
             </button>
             <button (click)="mode.set('password')"
-                    [class]="mode() === 'password' ? 'flex-1 py-2.5 rounded-lg text-sm font-semibold bg-white text-[#252525] shadow-sm transition-all' : 'flex-1 py-2.5 rounded-lg text-sm font-medium text-[#7D7D7D] transition-all'">
+                    [class]="mode() === 'password' ? 'flex-1 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-yellow-500 to-yellow-600 text-black transition-all' : 'flex-1 py-3 rounded-xl text-sm font-medium text-gray-400 transition-all hover:text-white'">
               🔒 Password
             </button>
           </div>
@@ -39,65 +45,65 @@ import { NotificationService } from '../../../core/services/notification.service
           <form (ngSubmit)="handleSubmit()" #loginForm="ngForm">
             <!-- Phone OTP Mode -->
             <ng-container *ngIf="mode() === 'phone'">
-              <div class="mb-4">
-                <label class="block text-sm font-medium text-[#252525] mb-2">Phone Number</label>
+              <div class="mb-6">
+                <label class="block text-sm font-semibold text-white mb-3">Phone Number</label>
                 <div class="flex gap-2">
-                  <span class="sm-input w-16 text-center bg-[#F2F0EF] text-[#545454]">+91</span>
+                  <span class="glass border border-gray-700 w-16 text-center py-3 text-gray-400 rounded-xl text-sm font-bold">+91</span>
                   <input [(ngModel)]="phone" name="phone" type="tel"
                          placeholder="98765 43210" maxlength="10"
-                         class="sm-input flex-1"
+                         class="sm-input flex-1 rounded-xl"
                          [disabled]="otpSent()">
                 </div>
               </div>
-              <div *ngIf="otpSent()" class="mb-4 fade-in">
-                <label class="block text-sm font-medium text-[#252525] mb-2">Enter OTP</label>
+              <div *ngIf="otpSent()" class="mb-6 fade-in">
+                <label class="block text-sm font-semibold text-white mb-3">Enter OTP</label>
                 <input [(ngModel)]="otp" name="otp" type="text"
-                       placeholder="6-digit OTP" maxlength="6"
-                       class="sm-input text-center text-2xl tracking-widest font-bold">
-                <p class="text-xs text-[#7D7D7D] mt-1">OTP sent to +91 {{ phone }}</p>
+                       placeholder="000000" maxlength="6"
+                       class="sm-input text-center text-3xl tracking-widest font-bold rounded-xl py-4">
+                <p class="text-xs text-gray-500 mt-2">OTP sent to +91 {{ phone }}</p>
               </div>
 
               <button *ngIf="!otpSent()" type="button" (click)="sendOtp()"
                       [disabled]="loading() || phone.length < 10"
                       class="btn-primary w-full justify-center mb-4">
-                {{ loading() ? 'Sending...' : 'Send OTP' }}
+                {{ loading() ? '⏳ Sending...' : 'Send OTP' }}
               </button>
               <button *ngIf="otpSent()" type="submit"
                       [disabled]="loading() || otp.length < 6"
                       class="btn-primary w-full justify-center mb-4">
-                {{ loading() ? 'Verifying...' : 'Verify & Login' }}
+                {{ loading() ? '⏳ Verifying...' : 'Verify & Login' }}
               </button>
 
               <button *ngIf="otpSent()" type="button" (click)="resendOtp()"
                       [disabled]="resendTimer() > 0"
-                      class="w-full text-center text-sm text-[#7B9699] hover:underline">
-                {{ resendTimer() > 0 ? 'Resend in ' + resendTimer() + 's' : 'Resend OTP' }}
+                      class="w-full text-center text-sm text-yellow-400 hover:text-yellow-300 transition-colors font-medium">
+                {{ resendTimer() > 0 ? 'Resend in ' + resendTimer() + 's' : '↻ Resend OTP' }}
               </button>
             </ng-container>
 
             <!-- Password Mode -->
             <ng-container *ngIf="mode() === 'password'">
-              <div class="mb-4">
-                <label class="block text-sm font-medium text-[#252525] mb-2">Phone or Email</label>
+              <div class="mb-6">
+                <label class="block text-sm font-semibold text-white mb-3">Phone or Email</label>
                 <input [(ngModel)]="emailOrPhone" name="emailOrPhone" type="text"
                        placeholder="Enter phone or email"
-                       class="sm-input">
+                       class="sm-input rounded-xl">
               </div>
-              <div class="mb-6">
-                <label class="block text-sm font-medium text-[#252525] mb-2">Password</label>
+              <div class="mb-8">
+                <label class="block text-sm font-semibold text-white mb-3">Password</label>
                 <div class="relative">
                   <input [(ngModel)]="password" name="password"
                          [type]="showPassword() ? 'text' : 'password'"
                          placeholder="Your password"
-                         class="sm-input pr-12">
+                         class="sm-input pr-12 rounded-xl">
                   <button type="button" (click)="showPassword.update(v => !v)"
-                          class="absolute right-4 top-1/2 -translate-y-1/2 text-[#7D7D7D] hover:text-[#252525]">
-                    {{ showPassword() ? '🙈' : '👁️' }}
+                          class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors text-lg">
+                    {{ showPassword() ? '👁' : '👁‍🗨' }}
                   </button>
                 </div>
               </div>
               <button type="submit" [disabled]="loading()"
-                      class="btn-primary w-full justify-center">
+                      class="btn-primary w-full justify-center mb-6">
                 {{ loading() ? 'Signing in...' : 'Sign In' }}
               </button>
             </ng-container>

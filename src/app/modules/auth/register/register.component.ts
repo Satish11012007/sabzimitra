@@ -11,39 +11,45 @@ import { UserRole } from '../../../core/models';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
-    <div class="min-h-screen bg-[#F2F0EF] flex items-center justify-center p-4">
-      <div class="w-full max-w-lg">
-        <div class="text-center mb-8 fade-in">
-          <a routerLink="/" class="inline-flex items-center gap-2 mb-4">
-            <div class="w-12 h-12 bg-[#7B9699] rounded-2xl flex items-center justify-center shadow-md">
-              <span class="text-white text-2xl font-bold">S</span>
+    <div class="min-h-screen bg-gradient-to-b from-[#0F1419] via-[#1A1F2E] to-[#0F1419] flex items-center justify-center p-4 relative overflow-hidden">
+      <!-- Background orbs -->
+      <div class="absolute inset-0 pointer-events-none z-0">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-yellow-600/20 to-transparent rounded-full blur-3xl opacity-40"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-cyan-600/10 to-transparent rounded-full blur-3xl opacity-30"></div>
+      </div>
+
+      <div class="w-full max-w-lg relative z-10">
+        <div class="text-center mb-10 fade-in">
+          <a routerLink="/" class="inline-flex items-center gap-2 mb-8 hover:scale-105 transition-transform">
+            <div class="w-14 h-14 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-2xl flex items-center justify-center shadow-lg">
+              <span class="text-2xl font-bold">🥬</span>
             </div>
           </a>
-          <h1 class="text-[#252525] mb-2">Create Account</h1>
-          <p class="text-[#7D7D7D]">Join thousands of vendors and customers</p>
+          <h1 class="text-white text-3xl font-black mb-2 font-[Poppins]">Create Account</h1>
+          <p class="text-gray-400 text-base">Join our community of sustainable local food</p>
         </div>
 
         <!-- Role Picker (Step 1) -->
         <div *ngIf="step() === 1" class="fade-in">
-          <div class="sm-card p-8">
-            <h2 class="text-[#252525] text-xl mb-2">I am a...</h2>
-            <p class="text-[#7D7D7D] text-sm mb-6">Choose your role to get started</p>
+          <div class="glass border border-gray-700 rounded-3xl p-8">
+            <h2 class="text-white text-2xl font-bold mb-2 font-[Poppins]">I am a...</h2>
+            <p class="text-gray-400 text-sm mb-8">Choose your role to get started</p>
             <div class="grid grid-cols-2 gap-4">
               <button (click)="selectRole('CUSTOMER')"
-                      [class]="role() === 'CUSTOMER' ? 'p-6 rounded-2xl border-2 border-[#7B9699] bg-[#F2F0EF] text-center transition-all' : 'p-6 rounded-2xl border-2 border-[#CFCFCF] bg-white text-center hover:border-[#BAC8B1] transition-all'">
-                <div class="text-4xl mb-3">🛒</div>
-                <div class="font-semibold text-[#252525] mb-1">Customer</div>
-                <div class="text-xs text-[#7D7D7D]">Find fresh produce near me</div>
+                      [class]="role() === 'CUSTOMER' ? 'p-6 rounded-2xl border-2 border-yellow-500 bg-yellow-500/10 text-center transition-all' : 'p-6 rounded-2xl border-2 border-gray-700 bg-gray-800/20 text-center hover:border-gray-600 transition-all'">
+                <div class="text-5xl mb-4">🛒</div>
+                <div class="font-bold text-white mb-1">Customer</div>
+                <div class="text-xs text-gray-400">Find fresh produce</div>
               </button>
               <button (click)="selectRole('VENDOR')"
-                      [class]="role() === 'VENDOR' ? 'p-6 rounded-2xl border-2 border-[#7B9699] bg-[#F2F0EF] text-center transition-all' : 'p-6 rounded-2xl border-2 border-[#CFCFCF] bg-white text-center hover:border-[#BAC8B1] transition-all'">
-                <div class="text-4xl mb-3">🏪</div>
-                <div class="font-semibold text-[#252525] mb-1">Vendor</div>
-                <div class="text-xs text-[#7D7D7D]">Sell my vegetables online</div>
+                      [class]="role() === 'VENDOR' ? 'p-6 rounded-2xl border-2 border-cyan-500 bg-cyan-500/10 text-center transition-all' : 'p-6 rounded-2xl border-2 border-gray-700 bg-gray-800/20 text-center hover:border-gray-600 transition-all'">
+                <div class="text-5xl mb-4">🏪</div>
+                <div class="font-bold text-white mb-1">Vendor</div>
+                <div class="text-xs text-gray-400">Sell my vegetables</div>
               </button>
             </div>
             <button (click)="step.set(2)" [disabled]="!role()"
-                    class="btn-primary w-full justify-center mt-6">
+                    class="btn-primary w-full justify-center mt-8 disabled:opacity-50">
               Continue →
             </button>
           </div>
@@ -51,11 +57,11 @@ import { UserRole } from '../../../core/models';
 
         <!-- Details Form (Step 2) -->
         <div *ngIf="step() === 2" class="fade-in">
-          <div class="sm-card p-8">
-            <button (click)="step.set(1)" class="flex items-center gap-1 text-[#7D7D7D] text-sm mb-4 hover:text-[#252525]">
+          <div class="glass border border-gray-700 rounded-3xl p-8">
+            <button (click)="step.set(1)" class="flex items-center gap-2 text-gray-400 text-sm mb-6 hover:text-yellow-400 transition-colors font-medium">
               ← Back
             </button>
-            <h2 class="text-[#252525] text-xl mb-6">
+            <h2 class="text-white text-2xl font-bold mb-8 font-[Poppins]">
               {{ role() === 'VENDOR' ? '🏪 Vendor Details' : '👤 Your Details' }}
             </h2>
             <form (ngSubmit)="handleRegister()" #regForm="ngForm" class="space-y-4">
